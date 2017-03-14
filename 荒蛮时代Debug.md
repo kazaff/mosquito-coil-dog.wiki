@@ -15,9 +15,12 @@ let handler = require(__dirname + '/compiled_services/xxxxxxxx.js'); //这里提
 // 这里来模拟请求入参
 let context = {
 		request: {
-			id: 1
+			query:{
+				id: 1
+			},
+			header:{}   // 一定要包含该属性
 		},
-		output: {}  // 一定要包含该属性
+		output: {}   // 一定要包含该属性
 	};
 
 handler(context, ()=>{
