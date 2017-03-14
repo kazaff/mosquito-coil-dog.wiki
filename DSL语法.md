@@ -132,6 +132,7 @@
 - eval
 - setTimeout
 - setinterval
+- require
 
 
 ### 超时
