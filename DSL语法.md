@@ -25,7 +25,7 @@
 			"method": "get",
 			"domain": "http://xxxx/xxxx/:a",	// url中的参数会使用input属性中的定义的值
 			"body": {	// 该属性可以是对象，也可以是json字符串，若属性值以$.开头，则会进行jspath解析，若method为put或post，则必须包含body
-				'b': "$.request.query.xxx",	//	若属性值以$.开头，则会进行jspath解析
+				'b': "$.request.query.xxx",
 			},
 			"header": {
 				"x-auth-token": "$.request.header['x-auth-token']"	// 根据历史原因，若没有声明这个请求头，MCDog也会自动为所有rest型任务添加该请求头
