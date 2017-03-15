@@ -24,14 +24,14 @@
 			"type": "rest",
 			"method": "get",
 			"domain": "http://xxxx/xxxx/:a",	// url中的参数会使用input属性中的定义的值
-			"body": {	// 该属性可以是对象，也可以是json字符串，若属性值以$.output.开头，则会进行jsonpath解析，若method为put或post，则必须包含body
+			"body": {	// 该属性可以是对象，也可以是json字符串（例如："'{}'"），若属性值以$.output.开头，则会进行jsonpath解析，若method为put或post，则必须包含body
 				'b': "request.query.xxx",
 			},
 			"header": {
 				"x-auth-token": "request.header['x-auth-token']"	// 根据历史原因，若没有声明这个请求头，MCDog也会自动为所有rest型任务添加该请求头
 			},
 			"input": {
-				"a": "request.query.a"
+				"a": "'1'"   // 若需要传递字面常量，一定要记得内部的引号
 			},
 			"output": {	// 若没有声明该属性，则相当于任务得到的响应数据全部保留
 				"total": "output.totalTask.total"
