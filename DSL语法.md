@@ -25,13 +25,13 @@
 			"method": "get",
 			"domain": "http://xxxx/xxxx/:a",	// url中的参数会使用input属性中的定义的值
 			"body": {	// 该属性可以是对象，也可以是json字符串，若属性值以$.开头，则会进行jspath解析，若method为put或post，则必须包含body
-				'b': "$.request.form",	//	若属性值以$.开头，则会进行jspath解析
+				'b': "$.request.query.xxx",	//	若属性值以$.开头，则会进行jspath解析
 			},
 			"header": {
 				"x-auth-token": "$.request.header['x-auth-token']"	// 根据历史原因，若没有声明这个请求头，MCDog也会自动为所有rest型任务添加该请求头
 			},
 			"input": {
-				"a": "$.request.a"	// 值声明为jsonpath语法
+				"a": "$.request.query.a"
 			},
 			"output": {	// 若没有声明该属性，则相当于任务得到的响应数据全部保留
 				"total": "$.output.totalTask.total"
@@ -48,8 +48,8 @@
 			"method": "get",
 			"domain": "//xxxx/xxxx/:a",	 // 地址中的参数默认MCDog会直接绑定请求中对应的变量，也可以在input中手动定义
 			"input": {
-				"a": "$.request.a",
-				"num": "$.request.num",	// 会以querystring方式添加在domain中
+				"a": "$.request.query.a",
+				"num": "$.request.query.num",	// 会以querystring方式添加在domain中
 			},
 			"tasks": [	// 外层任务执行完后才会执行嵌套的任务
 				{
