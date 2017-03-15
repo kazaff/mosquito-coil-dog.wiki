@@ -63,8 +63,8 @@
 					"tasks": {		// {}表示其中定义的任务以串行方式执行
 						"mergeTask": {
 								"conditions": [	// 条件属性相当于if...else...或switch...case语法
-									"list.length > 0",
-									"users.length > 0"
+									"input.list.length > 0",    // 条件会以&&连接， 表达式中变量需要以"$."或"input."开头
+									"input.users.length > 0"
 								],
 								"type": "function",
 								"defination": function(input, output, done){	// 自定义函数会被MCDog封装到promise中，自定义函数体内不允许有setTimeout, setinterval, eval调用
