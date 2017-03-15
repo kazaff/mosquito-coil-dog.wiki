@@ -31,7 +31,7 @@
 				"x-auth-token": "request.header['x-auth-token']"	// 根据历史原因，若没有声明这个请求头，MCDog也会自动为所有rest型任务添加该请求头
 			},
 			"input": {
-				"a": "$.request.query.a"
+				"a": "request.query.a"
 			},
 			"output": {	// 若没有声明该属性，则相当于任务得到的响应数据全部保留
 				"total": "output.totalTask.total"
