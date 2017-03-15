@@ -24,7 +24,7 @@
 			"type": "rest",
 			"method": "get",
 			"domain": "http://xxxx/xxxx/:a",	// url中的参数会使用input属性中的定义的值
-			"body": {	// 该属性可以是对象，也可以是json字符串，若属性值以$.开头，则会进行jspath解析，若method为put或post，则必须包含body
+			"body": {	// 该属性可以是对象，也可以是json字符串，若属性值以$.output.开头，则会进行jsonpath解析，若method为put或post，则必须包含body
 				'b': "request.query.xxx",
 			},
 			"header": {
