@@ -97,7 +97,7 @@
 		}
 	],
 	"output": {	// 工作流最外成定义的output将决定最终的响应数据，若不提供该属性，则会将上下文中的output节点下的全部数据返回
-		"total": "$.output.totalTask.total",
+		"total": "$.output.totalTask.total[0]",
 		"list": "$.output.listTask.list"
 	},
 	"setting": {
