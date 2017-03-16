@@ -140,3 +140,8 @@
 ### 超时
 
 关于调用超时问题，分两种情况，对于Rest类型任务，MCDog会根据配DSL中定义的超时配置来进行设置（暂时没有提供最大值限制）。而对于自定义函数类型，MCDog一律按照最大执行时间不超过3秒中来设置。
+
+
+### 参考：
+
+- [jsonpath](https://github.com/dchester/jsonpath)
