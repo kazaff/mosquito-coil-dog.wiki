@@ -35,7 +35,7 @@
 				"a": "'1'"   // 若需要传递字面常量，一定要记得内部的引号
 			},
 			"output": {	// 若没有声明该属性，则相当于任务得到的响应数据全部保留
-				"total": "output.totalTask.total"
+				"total": "output.totalTask.data.total"      // 任务的输出数据都会被封装到该任务名字下的"data"属性中，如果任务有异常，则异常信息会放在'error'属性中
 			},
 			"timeout": 3000,	// 若不设置，则使用工作流默认的配置
 			"retry": {
@@ -59,7 +59,7 @@
 					"method": "get",
 					"domain": "//xxxx/xxxx/:uids",
 					"input": {
-						"uids": "$.output.listTask.list[*].uid"
+						"uids": "$.output.listTask.data.list[*].uid"
 					},
 					"tasks": {		// {}表示其中定义的任务以串行方式执行
 						"mergeTask": {
@@ -82,8 +82,8 @@
 									done();	// 必须回调该函数，否则会触发超时
 								},
 								"input": {
-									"list": "$.output.listTask.list",	// 若jsonpath获取不到对应的值，则返回null
-									"users": "output.userTask.users",
+									"list": "$.output.listTask.data.list",	// 若jsonpath获取不到对应的值，则返回null
+									"users": "output.userTask.data.users",
 								}
 							}
 						}
@@ -99,8 +99,8 @@
 		}
 	],
 	"output": {	// 工作流最外成定义的output将决定最终的响应数据，若不提供该属性，则会将上下文中的output节点下的全部数据返回
-		"total": "output.totalTask.total",
-		"list": "$.output.listTask.list.*"   // "$.output."开头的值会使用jsonpath，所以需要按照对应的语法来声明
+		"total": "output.totalTask.data.total",
+		"list": "$.output.listTask.data.list.*"   // "$.output."开头的值会使用jsonpath，所以需要按照对应的语法来声明
 	},
 	"setting": {
 		"timeout": 5000,	// 若该工作流没有默认配置，则使用MCDog提供的对一个设置
